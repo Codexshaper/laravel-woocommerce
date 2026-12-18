@@ -132,6 +132,13 @@ trait WooCommerceTrait
         }
     }
 
+    private function paginationHeader($name)
+    {
+        $headers = array_change_key_case($this->getResponse()->getHeaders(), CASE_LOWER);
+
+        return (int) ($headers[strtolower($name)] ?? 0);
+    }
+
     /**
      * Count the total results and return it.
      *
@@ -139,7 +146,7 @@ trait WooCommerceTrait
      */
     public function countResults()
     {
-        return (int) $this->getResponse()->getHeaders()[$this->headers['header_total']];
+        return $this->paginationHeader($this->headers['header_total']);
     }
 
     /**
@@ -149,7 +156,7 @@ trait WooCommerceTrait
      */
     public function countPages()
     {
-        return (int) $this->getResponse()->getHeaders()[$this->headers['header_total_pages']];
+        return $this->paginationHeader($this->headers['header_total_pages']);
     }
 
     /**
