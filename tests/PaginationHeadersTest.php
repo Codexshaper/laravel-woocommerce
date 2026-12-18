@@ -3,13 +3,13 @@
 use Codexshaper\WooCommerce\Traits\WooCommerceTrait;
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../src/Traits/WooCommerceTrait.php';
+require_once __DIR__.'/../src/Traits/WooCommerceTrait.php';
 
 class PaginationHeadersTest extends TestCase
 {
     public function testPaginationHeaderNamesAreCaseInsensitive()
     {
-        $api = new class {
+        $api = new class() {
             use WooCommerceTrait;
 
             public $headers = ['header_total' => 'X-WP-Total', 'header_total_pages' => 'X-WP-TotalPages'];
